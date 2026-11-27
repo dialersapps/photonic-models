@@ -11,4 +11,16 @@ Model files downloaded on demand by the Photonic Audio Painter Android app. Each
 | `chatterbox_cfm_estimator.onnx` / `_int8.onnx` | Chatterbox VC: one flow-matching step (the caller runs the 10-step loop) | same | MIT |
 | `chatterbox_hift_vocoder.onnx` | Chatterbox VC: 80-band mel -> 24 kHz waveform | cut from [onnx-community/chatterbox-ONNX](https://huggingface.co/onnx-community/chatterbox-ONNX) `conditional_decoder.onnx` | Apache-2.0 |
 
-The Chatterbox speech encoder is downloaded from TigreGotico/voiceclonnx-chatterbox (Apache-2.0) and is not repeated here.
+The Chatterbox speech encoder is mirrored in mirror-v1.
+
+## mirror-v1
+
+Unchanged copies of the third-party files the app downloads (same bytes and SHA-256 as upstream). The app tries this mirror first and falls back to the original host.
+
+| File | Upstream | License |
+|---|---|---|
+| `htdemucs_fp16weights.onnx` | [StemSplitio/htdemucs-onnx](https://huggingface.co/StemSplitio/htdemucs-onnx) (Meta Demucs v4) | MIT |
+| `htdemucs_6s_fp16weights.onnx` | [StemSplitio/htdemucs-6s-onnx](https://huggingface.co/StemSplitio/htdemucs-6s-onnx) | MIT |
+| `htdemucs_ft_vocals_fp16weights.onnx` | [StemSplitio/htdemucs-ft-vocals-onnx](https://huggingface.co/StemSplitio/htdemucs-ft-vocals-onnx) | MIT |
+| `openvoice_v2_ref_encoder.onnx`, `openvoice_v2_converter.onnx` | [TigreGotico/voiceclonnx-openvoice-v2](https://huggingface.co/TigreGotico/voiceclonnx-openvoice-v2) @34d010c | MIT |
+| `chatterbox_speech_encoder_q8.onnx` | [TigreGotico/voiceclonnx-chatterbox](https://huggingface.co/TigreGotico/voiceclonnx-chatterbox) @8db57b7 | Apache-2.0 |
