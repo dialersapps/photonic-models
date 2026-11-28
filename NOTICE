@@ -1,0 +1,158 @@
+photonic-models - third-party notices
+=====================================
+
+The model files attached to this repository's releases were made by other
+people. This file lists, for every release asset, where it comes from, the
+licence it is under, who holds the copyright, and what (if anything) was
+changed. The full licence texts are in LICENSES/, copied verbatim from the
+upstream repositories (fetched 2026-11-27).
+
+Hugging Face repos named below were checked on 2026-11-27. The TigreGotico
+repos the app and README link to (TigreGotico/voiceclonnx-openvoice-v2,
+TigreGotico/voiceclonnx-chatterbox) now redirect to voiceclonnx/openvoice-v2
+and voiceclonnx/chatterbox; the pinned revisions are unchanged.
+
+
+Release mirror-v1 (unchanged copies, same bytes and SHA-256 as upstream)
+------------------------------------------------------------------------
+
+htdemucs_fp16weights.onnx
+  Upstream file:  https://huggingface.co/StemSplitio/htdemucs-onnx (htdemucs_fp16weights.onnx)
+  Original model: HT-Demucs (Demucs v4), https://github.com/facebookresearch/demucs
+  Licence:        MIT
+  Copyright:      Meta Platforms, Inc. and affiliates (model);
+                  ONNX export by StemSplit (StemSplitio), declared MIT in its model card
+  Licence text:   LICENSES/demucs-LICENSE.txt
+  Changes:        none in this mirror. Upstream (StemSplit) exported the PyTorch
+                  model to ONNX with fp16-stored weights.
+
+htdemucs_6s_fp16weights.onnx
+  Upstream file:  https://huggingface.co/StemSplitio/htdemucs-6s-onnx (htdemucs_6s_fp16weights.onnx)
+  Original model: HT-Demucs 6-source (htdemucs_6s), https://github.com/facebookresearch/demucs
+  Licence:        MIT
+  Copyright:      Meta Platforms, Inc. and affiliates (model);
+                  ONNX export by StemSplit (StemSplitio), declared MIT in its model card
+  Licence text:   LICENSES/demucs-LICENSE.txt
+  Changes:        none in this mirror. Upstream exported to ONNX with fp16-stored weights.
+
+htdemucs_ft_vocals_fp16weights.onnx
+  Upstream file:  https://huggingface.co/StemSplitio/htdemucs-ft-vocals-onnx (htdemucs_ft_vocals_fp16weights.onnx)
+  Original model: htdemucs_ft (fine-tuned bag), vocals sub-model, https://github.com/facebookresearch/demucs
+  Licence:        MIT
+  Copyright:      Meta Platforms, Inc. and affiliates (model);
+                  ONNX export by StemSplit (StemSplitio), declared MIT in its model card
+  Licence text:   LICENSES/demucs-LICENSE.txt
+  Changes:        none in this mirror. Upstream exported the vocals sub-model of
+                  the htdemucs_ft bag to ONNX with fp16-stored weights.
+
+openvoice_v2_ref_encoder.onnx
+openvoice_v2_converter.onnx
+  Upstream files: https://huggingface.co/voiceclonnx/openvoice-v2 @ 34d010c192c97f763207f488f6057fd07fee42ad
+                  (tone_ref_encoder.onnx, tone_converter.onnx; formerly TigreGotico/voiceclonnx-openvoice-v2)
+  Original model: OpenVoice v2, https://github.com/myshell-ai/OpenVoice
+                  weights: https://huggingface.co/myshell-ai/OpenVoiceV2
+  Licence:        MIT
+  Copyright:      MyShell.ai (model); ONNX export by TigreGotico / voiceclonnx,
+                  declared MIT in its model card
+  Licence text:   LICENSES/openvoice-LICENSE.txt
+                  OpenVoice's code is based on VITS and VITS2 (MIT):
+                  LICENSES/vits-LICENSE.txt, LICENSES/vits2-LICENSE.txt
+  Changes:        none in this mirror (renamed only: tone_* -> openvoice_v2_*).
+                  Upstream exported the PyTorch SynthesizerTrn to ONNX (fp32).
+
+chatterbox_speech_encoder_q8.onnx
+  Upstream file:  https://huggingface.co/voiceclonnx/chatterbox @ 8db57b78a6fd3a2d0d66de8bb3b78eb31bb5cfc2
+                  (onnx/speech_encoder_q8.onnx; formerly TigreGotico/voiceclonnx-chatterbox)
+  Derived from:   https://huggingface.co/onnx-community/chatterbox-ONNX (onnx/speech_encoder.onnx),
+                  declared MIT in its model card
+  Original model: Chatterbox by Resemble AI, https://github.com/resemble-ai/chatterbox
+                  weights: https://huggingface.co/ResembleAI/chatterbox
+  Licence:        Apache-2.0 as declared by voiceclonnx/chatterbox; the model it
+                  is derived from is MIT (Resemble AI, onnx-community)
+  Copyright:      Resemble AI (model); ONNX export by onnx-community;
+                  INT8 quantisation by TigreGotico / voiceclonnx
+  Licence text:   LICENSES/Apache-2.0.txt, LICENSES/chatterbox-LICENSE.txt
+  Components:     the graph contains the S3 speech tokenizer (weights from
+                  CosyVoice speech_tokenizer_v2; S3Tokenizer, Apache-2.0) and the
+                  CAMPPlus speaker encoder (weights from CosyVoice campplus;
+                  3D-Speaker, Apache-2.0; code via FunASR, MIT):
+                  LICENSES/cosyvoice-LICENSE.txt, LICENSES/s3tokenizer-LICENSE.txt,
+                  LICENSES/3d-speaker-LICENSE.txt, LICENSES/funasr-LICENSE.txt
+  Changes:        none in this mirror (renamed only). Upstream applied
+                  onnxruntime dynamic INT8 quantisation (MatMul) to the fp32 file.
+
+
+Release voicemask-v1 (our conversions)
+--------------------------------------
+
+openvoice_v2_converter_fp32.tflite
+  Derived from:   voiceclonnx/openvoice-v2 @ 34d010c (tone_converter.onnx), see above
+  Original model: OpenVoice v2, https://github.com/myshell-ai/OpenVoice
+  Licence:        MIT
+  Copyright:      MyShell.ai
+  Licence text:   LICENSES/openvoice-LICENSE.txt, LICENSES/vits-LICENSE.txt,
+                  LICENSES/vits2-LICENSE.txt
+  Changes:        converted ONNX -> LiteRT (TFLite) with onnx2tf, fp32; fixed
+                  4 s windows (344 frames); the noise tensor is a model input.
+
+chatterbox_flow_encoder.onnx
+chatterbox_flow_encoder_int8.onnx
+chatterbox_cfm_estimator.onnx
+chatterbox_cfm_estimator_int8.onnx
+  Derived from:   Chatterbox S3Gen weights, https://huggingface.co/ResembleAI/chatterbox
+                  code: https://github.com/resemble-ai/chatterbox
+  Licence:        MIT (Chatterbox). The S3Gen architecture is adapted from
+                  CosyVoice (Apache-2.0) and Matcha-TTS (MIT).
+  Copyright:      Resemble AI; architecture code Alibaba Inc. (CosyVoice),
+                  Mobvoi Inc. / Xingchen Song / Shigeki Karita (transformer
+                  layers, Apache-2.0), Shivam Mehta (Matcha-TTS)
+  Licence text:   LICENSES/chatterbox-LICENSE.txt, LICENSES/cosyvoice-LICENSE.txt,
+                  LICENSES/matcha-tts-LICENSE.txt
+  Changes:        re-exported from PyTorch to ONNX and split into a flow encoder
+                  (speech tokens + speaker -> mu, spks, cond) and a single
+                  flow-matching step (the caller runs the loop); *_int8 files
+                  are INT8-quantised.
+
+chatterbox_hift_vocoder.onnx
+  Derived from:   https://huggingface.co/onnx-community/chatterbox-ONNX
+                  (onnx/conditional_decoder.onnx), declared MIT in its model card
+  Original model: Chatterbox S3Gen HiFT vocoder, Resemble AI
+  Licence:        MIT (Chatterbox, onnx-community). The HiFT generator code is
+                  adapted from CosyVoice (Apache-2.0), based on HiFTNet (MIT).
+  Copyright:      Resemble AI; ONNX export by onnx-community; architecture code
+                  Alibaba Inc. (CosyVoice), Aaron (Yinghao) Li (HiFTNet)
+  Licence text:   LICENSES/chatterbox-LICENSE.txt, LICENSES/cosyvoice-LICENSE.txt,
+                  LICENSES/hiftnet-LICENSE.txt
+  Changes:        the mel -> 24 kHz waveform vocoder sub-graph was cut out of
+                  conditional_decoder.onnx; nothing else changed.
+
+SHA256SUMS.txt (both releases)
+  Our own checksum list; no third-party content.
+
+
+Not hosted here
+---------------
+The app also downloads conditional_decoder_q8.onnx directly from
+voiceclonnx/chatterbox @ 8db57b7 (Apache-2.0 as declared there); it is not
+mirrored in this repository.
+
+
+Licence files in LICENSES/
+--------------------------
+demucs-LICENSE.txt       https://github.com/facebookresearch/demucs        MIT
+openvoice-LICENSE.txt    https://github.com/myshell-ai/OpenVoice           MIT
+vits-LICENSE.txt         https://github.com/jaywalnut310/vits              MIT
+vits2-LICENSE.txt        https://github.com/daniilrobnikov/vits2           MIT
+chatterbox-LICENSE.txt   https://github.com/resemble-ai/chatterbox         MIT
+cosyvoice-LICENSE.txt    https://github.com/FunAudioLLM/CosyVoice          Apache-2.0
+s3tokenizer-LICENSE.txt  https://github.com/xingchensong/S3Tokenizer       Apache-2.0
+3d-speaker-LICENSE.txt   https://github.com/modelscope/3D-Speaker          Apache-2.0
+funasr-LICENSE.txt       https://github.com/modelscope/FunASR              MIT
+matcha-tts-LICENSE.txt   https://github.com/shivammehta25/Matcha-TTS       MIT
+hiftnet-LICENSE.txt      https://github.com/yl4579/HiFTNet                 MIT
+Apache-2.0.txt           https://www.apache.org/licenses/LICENSE-2.0.txt   Apache-2.0
+                         (for voiceclonnx/chatterbox, which declares Apache-2.0
+                         but ships no licence file)
+
+StemSplitio/*, onnx-community/chatterbox-ONNX and voiceclonnx/* declare their
+licence only in Hugging Face model-card metadata and ship no licence file.
